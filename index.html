@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Ayub Kirimi • 22nd Orbit • A Birthday Chronicle</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Canvas Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a0f1e 0%, #0e1a2a 100%);
+      font-family: 'Inter', sans-serif;
+      color: #f0f3fa;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* animated stars background */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+                  radial-gradient(3px 3px at 80px 240px, #ffd966, rgba(0,0,0,0));
+      background-size: 200px 200px;
+      background-repeat: repeat;
+      opacity: 0.4;
+      animation: twinkle 4s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.7; }
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* hero section */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 1.5rem;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 80px 80px 60px 60px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,215,150,0.3);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #F9D976, #F39F86, #FFD166);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .hero .birthdate-badge {
+      background: #2c2f3fcc;
+      display: inline-block;
+      padding: 0.3rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 500;
+      margin-top: 12px;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero .ex-note {
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      opacity: 0.85;
+      background: rgba(0,0,0,0.3);
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 60px;
+    }
+
+    /* grid layout */
+    .grid-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: rgba(20, 28, 40, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(234, 182, 118, 0.4);
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #eab676;
+      box-shadow: 0 25px 35px -12px rgba(234,182,118,0.2);
+    }
+
+    .card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      border-left: 5px solid #eab676;
+      padding-left: 1rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .card h2 i {
+      color: #f4b942;
+      font-size: 1.8rem;
+    }
+
+    /* countdown */
+    .countdown-wrapper {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: center;
+    }
+    .time-box {
+      background: #0f1422;
+      padding: 12px 5px;
+      border-radius: 24px;
+      flex: 1;
+      min-width: 65px;
+      border: 1px solid #eab67666;
+    }
+    .time-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-family: monospace;
+      letter-spacing: 2px;
+      color: #FFD966;
+    }
+    .time-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    /* wishlist styling - enhanced with icons and gift feel */
+    .wishlist-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .wish-category {
+      margin-top: 0.5rem;
+    }
+    .wish-category h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+      color: #ffd58c;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wish-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wish-item {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px 18px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s;
+      border-left: 3px solid #eab676;
+    }
+    .wish-item:hover {
+      background: rgba(234, 182, 118, 0.15);
+      transform: translateX(5px);
+    }
+    .wish-item i {
+      font-size: 1.4rem;
+      width: 32px;
+      color: #f4b942;
+    }
+    .wish-text {
+      flex: 1;
+      font-weight: 500;
+    }
+    .wish-emoji {
+      font-size: 1.2rem;
+    }
+
+    /* birthday message subtopic */
+    .message-content {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.3);
+      padding: 1.2rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .signature {
+      margin-top: 1rem;
+      font-style: italic;
+      text-align: right;
+      border-top: 1px dashed #eab67666;
+      padding-top: 1rem;
+    }
+
+    /* song list */
+    .song-list {
+      list-style: none;
+    }
+    .song-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(234,182,118,0.3);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .play-btn {
+      background: none;
+      border: none;
+      color: #ffcd94;
+      cursor: pointer;
+      margin-left: auto;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .play-btn:hover {
+      transform: scale(1.1);
+      color: white;
+    }
+
+    /* cake area */
+    .cake-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cake-emoji {
+      font-size: 6rem;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .cake-emoji:active {
+      transform: scale(0.96);
+    }
+    .cake-message {
+      margin-top: 12px;
+      font-weight: 500;
+    }
+    .cake-btn {
+      margin-top: 18px;
+      background: #eab676;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: bold;
+      color: #1f1b15;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .cake-btn:hover {
+      background: #ffcf9a;
+      transform: scale(1.02);
+    }
+
+    .credit {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+      border-top: 1px solid #eab67633;
+      padding-top: 2rem;
+    }
+
+    audio {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 2.2rem; }
+      .time-number { font-size: 1.6rem; }
+      .card h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="container">
+  <div class="hero">
+    <h1>🎂 Ayub Kirimi • 22 Revolutions 🎈</h1>
+    <div class="birthdate-badge">
+      <i class="fas fa-calendar-alt"></i> Born 22 April 2004 — Turning 22 today!
+    </div>
+    <div class="ex-note">
+      <i class="fas fa-heart-broken"></i> with warmth & cherished memories, from your ex, Shirleen Gatwiri • 2026
+    </div>
+  </div>
+
+  <!-- countdown card -->
+  <div class="card" style="text-align: center; max-width: 550px; margin: 0 auto 2rem auto;">
+    <h2><i class="fas fa-hourglass-half"></i> Birthday Countdown</h2>
+    <div class="countdown-wrapper" id="countdownContainer">
+      <div class="time-box"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+      <div class="time-box"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+      <div class="time-box"><div class="time-number" id="minutes">00</div><div class="time-label">Minutes</div></div>
+      <div class="time-box"><div class="time-number" id="seconds">00</div><div class="time-label">Seconds</div></div>
+    </div>
+    <p style="margin-top: 12px; font-size: 0.85rem;"><i class="fas fa-birthday-cake"></i> Born: April 22, 2004 • celebrating 22 years of greatness</p>
+  </div>
+
+  <div class="grid-sections">
+    <!-- BIRTHDAY MESSAGE SUBTOPIC (Primary wish) -->
+    <div class="card">
+      <h2><i class="fas fa-envelope-open-text"></i> A Birthday Letter</h2>
+      <div class="message-content">
+        <p>✨ <strong>Dearest Ayub Kirimi,</strong> ✨</p>
+        <p style="margin: 12px 0;">Happy 22nd Birthday! Born on the 22nd of April 2004 — the universe really knew what it was doing, giving the world someone with your spirit. Even though our journey took different turns, I'll always smile thinking about the laughter and moments we shared. You deserve nothing but joy, adventure, and everything your heart silently wishes for.</p>
+        <p>Turning 22 is a beautiful milestone — old enough to be wise, young enough to dream wild. May this year gift you growth, success, and unexpected magic. You'll always be someone I root for. Enjoy every second of your special day!</p>
+        <div class="signature">
+          <i class="fas fa-feather-alt"></i> With warmth & sincerity,<br>
+          <strong>Shirleen Gatwiri</strong> 🤍
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST SUBTOPIC (with distinct subtopics inside: experiences, gadgets, personal) -->
+    <div class="card">
+      <h2><i class="fas fa-gift"></i> Ayub's Birthday Wishlist</h2>
+      <div class="wishlist-container">
+        <!-- subtopic 1: Tech & Gear -->
+        <div class="wish-category">
+          <h3><i class="fas fa-microchip"></i> Tech & Gear</h3>
+          <div class="wish-items">
+            <div class="wish-item"><i class="fas fa-keyboard"></i><span class="wish-text">Custom Mechanical Keyboard (Keychron Q1)</span><span class="wish-emoji">⌨️✨</span></div>
+            <div class="wish-item"><i class="fas fa-headphones"></i><span class="wish-text">Sony WH-1000XM5 Noise Cancelling Headphones</span><span class="wish-emoji">🎧🔥</span></div>
+            <div class="wish-item"><i class="fas fa-tablet-alt"></i><span class="wish-text">Drawing Tablet for digital art</span><span class="wish-emoji">✍️🎨</span></div>
+          </div>
+        </div>
+        <!-- subtopic 2: Style & kicks -->
+        <div class="wish-category">
+          <h3><i class="fas fa-shoe-prints"></i> Style & Kicks</h3>
+          <div class="wish-items">
+            <div class="wish-item"><i class="fas fa-shoe-prints"></i><span class="wish-text">Nike Air Jordan 1 Retro High (size 10)</span><span class="wish-emoji">👟⭐</span></div>
+            <div class="wish-item"><i class="fas fa-tshirt"></i><span class="wish-text">Vintage streetwear hoodie collection</span><span class="wish-emoji">🧥🎯</span></div>
+          </div>
+        </div>
+        <!-- subtopic 3: Experiences & adventures -->
+        <div class="wish-category">
+          <h3><i class="fas fa-plane-departure"></i> Experiences & Adventures</h3>
+          <div class="wish-items">
+            <div class="wish-item"><i class="fas fa-umbrella-beach"></i><span class="wish-text">Weekend getaway to Diani Beach</span><span class="wish-emoji">🌊🏝️</span></div>
+            <div class="wish-item"><i class="fas fa-ticket-alt"></i><span class="wish-text">Concert tickets (your favorite artist!)</span><span class="wish-emoji">🎤🎸</span></div>
+          </div>
+        </div>
+        <!-- subtopic 4: Books & growth -->
+        <div class="wish-category">
+          <h3><i class="fas fa-book-open"></i> Mind & Soul</h3>
+          <div class="wish-items">
+            <div class="wish-item"><i class="fas fa-book"></i><span class="wish-text">"Atomic Habits" + leather journal</span><span class="wish-emoji">📖✨</span></div>
+            <div class="wish-item"><i class="fas fa-mug-hot"></i><span class="wish-text">Premium coffee brewing set</span><span class="wish-emoji">☕💭</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top: 16px; font-size: 0.8rem; background: #00000033; border-radius: 30px; padding: 8px 12px;"><i class="fas fa-heart"></i> From Shirleen: May all these wishes find their way to you — you deserve every good thing.</p>
+    </div>
+  </div>
+
+  <!-- second row: Songs and Cake -->
+  <div class="grid-sections">
+    <!-- Birthday Songs Subtopic -->
+    <div class="card">
+      <h2><i class="fas fa-music"></i> Birthday Anthems</h2>
+      <ul class="song-list" id="songList">
+        <li><i class="fas fa-play-circle"></i> "Happy Birthday" – Stevie Wonder <button class="play-btn" data-song="stevie"><i class="fas fa-headphones"></i> Play</button></li>
+        <li><i class="fas fa-play-circle"></i> "22" – Taylor Swift <button class="play-btn" data-song="taylor"><i class="fas fa-headphones"></i> Play</button></li>
+        <li><i class="fas fa-play-circle"></i> "In Da Club" – 50 Cent <button class="play-btn" data-song="club"><i class="fas fa-headphones"></i> Play</button></li>
+        <li><i class="fas fa-play-circle"></i> "Birthday" – Katy Perry <button class="play-btn" data-song="katy"><i class="fas fa-headphones"></i> Play</button></li>
+      </ul>
+      <p style="font-size:0.75rem; margin-top: 12px;"><i class="fas fa-volume-up"></i> Click any song — a melodic tribute for your 22nd, Ayub!</p>
+    </div>
+
+    <!-- Birthday Cake Subtopic -->
+    <div class="card">
+      <h2><i class="fas fa-cake-candles"></i> The Birthday Cake</h2>
+      <div class="cake-area">
+        <div class="cake-emoji" id="cakeEmoji">🎂✨</div>
+        <div class="cake-message" id="cakeMsg">Tap the cake or click "Cut the Cake"</div>
+        <button class="cake-btn" id="cutCakeBtn"><i class="fas fa-knife"></i> Cut the Cake & Celebrate</button>
+        <p style="margin-top: 14px; font-size:0.8rem;">22 candles — each one glowing for a year of your incredible journey. Make a wish, Ayub! 🕯️</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- extra memory lane / personalized touch -->
+  <div class="card" style="margin-top: 0.5rem;">
+    <h2><i class="fas fa-star-of-life"></i> 22 • A New Chapter Unfolds</h2>
+    <p style="line-height: 1.5;">Ayub Kirimi, born on 22nd April 2004, you're stepping boldly into your 22nd rotation around the sun. Though our paths have shifted, I'll always cherish the moments we created. I genuinely hope this year brings you clarity, success, and the love you truly deserve. Keep being the unique soul you are. Cheers to 22 — may it be your most vibrant chapter yet.</p>
+    <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span style="background:#2c2f3f; padding: 6px 14px; border-radius: 50px;"><i class="fas fa-birthday-cake"></i> 22-04-2004 → 22 years</span>
+      <span style="background:#2c2f3f; padding: 6px 14px; border-radius: 50px;"><i class="fas fa-chart-line"></i> Here's to your best year</span>
+    </div>
+  </div>
+
+  <div class="credit">
+    <i class="fas fa-code"></i> designed & developed with heart by Shirleen Gatwiri • for Ayub Kirimi, with gratitude & good vibes ✨
+  </div>
+</div>
+
+<script>
+  (function(){
+    // ---------- COUNTDOWN (Target: 22 April 2026, 23:59:59)
+    function getTargetDate() {
+      const now = new Date();
+      let targetYear = 2026;
+      let target = new Date(targetYear, 3, 22, 23, 59, 59); // month 3 = april
+      if (now > target) {
+        target = new Date(targetYear+1, 3, 22, 23, 59, 59);
+      }
+      return target;
+    }
+
+    function updateCountdown() {
+      const target = getTargetDate();
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('days').innerText = "00";
+        document.getElementById('hours').innerText = "00";
+        document.getElementById('minutes').innerText = "00";
+        document.getElementById('seconds').innerText = "00";
+        if(Math.abs(diff) < 86400000) {
+          canvasConfetti({ particleCount: 200, spread: 85, origin: { y: 0.6 }, colors: ['#ffd966', '#f4a261', '#e76f51'] });
+        }
+        return;
+      }
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff % (86400000)) / (3600000));
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+      document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+      document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+      document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ------------------- WEB AUDIO MELODY GENERATOR
+    let audioCtx = null;
+    function initAudio() {
+      if(!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, volume=0.28, type='sine') {
+      if(!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = volume;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.00001, now + duration);
+      osc.stop(now + duration);
+    }
+
+    function playMelody(melodyName) {
+      initAudio();
+      if(melodyName === 'stevie') {
+        const notes = [261.63, 293.66, 329.63, 261.63, 329.63, 311.13, 293.66];
+        let time = 0;
+        notes.forEach((freq, idx) => {
+          setTimeout(() => { playTone(freq, 0.45, 0.25); }, time);
+          time += 480;
+        });
+        setTimeout(() => { playTone(349.23, 0.7, 0.28); }, time);
+      } 
+      else if (melodyName === 'taylor') {
+        const riff = [440, 493.88, 523.25, 493.88, 440];
+        let t = 0;
+        riff.forEach(f => {
+          setTimeout(() => playTone(f, 0.2, 0.22, 'triangle'), t);
+          t+=280;
+        });
+        setTimeout(() => playTone(523.25, 0.45, 0.24), 350);
+      }
+      else if (melodyName === 'club') {
+        const bass = [98, 98, 110, 123, 110];
+        let t = 0;
+        bass.forEach(f => {
+          setTimeout(() => playTone(f, 0.25, 0.2, 'sawtooth'), t);
+          t+=320;
+        });
+        setTimeout(() => playTone(130.81, 0.5, 0.2), t);
+      }
+      else if (melodyName === 'katy') {
+        const melody = [523.25, 587.33, 523.25, 493.88, 440];
+        let t = 0;
+        melody.forEach(f => {
+          setTimeout(() => playTone(f, 0.3, 0.23, 'sine'), t);
+          t+=380;
+        });
+        setTimeout(() => playTone(523.25, 0.6, 0.25), t);
+      }
+    }
+
+    // attach song buttons
+    const btns = document.querySelectorAll('.play-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const song = btn.getAttribute('data-song');
+        if(song === 'stevie') playMelody('stevie');
+        else if(song === 'taylor') playMelody('taylor');
+        else if(song === 'club') playMelody('club');
+        else if(song === 'katy') playMelody('katy');
+        btn.innerHTML = '<i class="fas fa-music"></i> playing..';
+        setTimeout(() => { btn.innerHTML = '<i class="fas fa-headphones"></i> Play'; }, 1300);
+        canvasConfetti({ particleCount: 18, spread: 38, origin: { y: 0.8 }, startVelocity: 6 });
+      });
+    });
+
+    // ----- CAKE INTERACTION
+    const cakeEmoji = document.getElementById('cakeEmoji');
+    const cakeMsg = document.getElementById('cakeMsg');
+    const cutBtn = document.getElementById('cutCakeBtn');
+
+    function blowCakeConfetti() {
+      canvasConfetti({ particleCount: 260, spread: 110, origin: { y: 0.5 }, colors: ['#f5bc70', '#ff8c42', '#ffd966', '#ffb347'], startVelocity: 18, decay: 0.9 });
+      canvasConfetti({ particleCount: 100, spread: 55, origin: { y: 0.4, x: 0.3 }, startVelocity: 12 });
+      canvasConfetti({ particleCount: 100, spread: 55, origin: { y: 0.4, x: 0.7 }, startVelocity: 12 });
+      cakeMsg.innerHTML = "🎉🍰 HAPPY 22ND, AYUB! Cake cut & wishes rising! 🍰🎉";
+      cakeEmoji.innerHTML = "🍰🎂🥳🎈";
+      setTimeout(() => {
+        if(cakeMsg.innerHTML.includes("rising")){
+          setTimeout(() => cakeMsg.innerHTML = "May your year be layered with sweetness & surprise 🎂✨", 2000);
+        }
+      }, 2000);
+    }
+
+    cutBtn.addEventListener('click', () => {
+      blowCakeConfetti();
+      initAudio();
+      if(audioCtx) {
+        playTone(523.25, 0.2, 0.22);
+        setTimeout(() => playTone(659.25, 0.35, 0.22), 150);
+        setTimeout(() => playTone(783.99, 0.5, 0.2), 400);
+      }
+    });
+    cakeEmoji.addEventListener('click', () => {
+      blowCakeConfetti();
+    });
+
+    // initial gentle confetti greeting
+    setTimeout(() => {
+      canvasConfetti({ particleCount: 55, spread: 65, origin: { y: 0.7 }, startVelocity: 12, colors: ['#eab676', '#ffc857'] });
+    }, 400);
+    
+    // Resume audio on first user interaction
+    const container = document.querySelector('.container');
+    container.addEventListener('click', () => {
+      if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }, { once: true });
+  })();
+</script>
+</body>
+</html>
